@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>backend_lab18 — мониторинг</title>
+</head>
+<body>
+
+    <h1>Тестирование</h1>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Counter + Histogram = GET /api/products</h2>
+            <div class="row">
+                <button onclick="getProducts()">1 запрос</button>
+                <button class="green" onclick="flood()">100 запросов</button>
+            </div>
+            <pre id="getResult">—</pre>
+        </div>
+
+        <div class="card">
+            <h2>Gauge = добавить / удалить товар</h2>
+            <div class="row">
+                <input id="productName" placeholder="Название" />
+                <input id="productPrice" placeholder="Цена" type="number" />
+            </div>
+            <div class="row">
+                <button class="green" onclick="addProduct()">Добавить</button>
+                <input id="deleteId" placeholder="ID для удаления" type="number" style="max-width:140px" />
+                <button class="red" onclick="deleteProduct()">Удалить</button>
+            </div>
+            <pre id="gaugeResult">—</pre>
+        </div>
+
+        <div class="card">
+            <h2>Симуляция ошибок = GET /api/products/error</h2>
+            <div class="row">
+                <button class="red" onclick="simulateError()">1 ошибка</button>
+                <button class="red" onclick="floodErrors()">10 ошибок</button>
+            </div>
+            <pre id="errorResult">—</pre>
+        </div>
+
+        <div class="card">
+            <h2>Ссылки</h2>
+            <div class="row" style="flex-direction:column; gap:6px; margin-top:8px">
+                <a href="/metrics" target="_blank">/metrics — сырые метрики Prometheus</a>
+                <a href="http://localhost:9090" target="_blank">localhost:9090 — Prometheus UI</a>
+                <a href="http://localhost:3000" target="_blank">localhost:3000 — Grafana</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
